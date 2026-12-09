@@ -23,14 +23,18 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.core.paginator import Paginator
 from django.db.models import Q
-from django.http import HttpResponseBadRequest
+from django.http import HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils.html import strip_tags
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import check_for_language, gettext_lazy as _
 from django.views.decorators.http import require_POST
 
+from .context_processors import SITE_NAME
 from .forms import CategoryForm, RecipeForm, SiteSettingsForm
 from .models import Category, Recipe, SiteSettings
+from .seo import json_ld, text_lines, youtube_embed
 
 # The searchable (translated) fields - used to build the search query.
 _SEARCH_FIELDS = ('title', 'description', 'ingredients', 'hashtags')
@@ -64,12 +68,33 @@ def home(request):
     paginator = Paginator(recipes, 9)  # 9 cards per page (3 x 3 grid)
     page_obj = paginator.get_page(request.GET.get('page'))
 
+    displayed = list(page_obj.object_list)
+    home_ld = ''
+    if displayed:
+        home_ld = json_ld({
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            'name': str(_('Latest recipes')),
+            'itemListElement': [
+                {
+                    '@type': 'ListItem',
+                    'position': position,
+                    'url': request.build_absolute_uri(
+                        reverse('recipe_detail', args=[recipe.pk])
+                    ),
+                    'name': recipe.title,
+                }
+                for position, recipe in enumerate(displayed, start=1)
+            ],
+        })
+
     context = {
         'page_obj': page_obj,
         'recipes': page_obj.object_list,
         'categories': Category.objects.all(),
         'q': q,
         'active_category': active_category,
+        'home_ld': home_ld,
     }
     return render(request, 'home.html', context)
 
@@ -80,10 +105,99 @@ def recipe_detail(request, pk):
         Recipe.objects.filter(is_published=True, category=recipe.category)
         .exclude(pk=recipe.pk)[:3]
     )
+
+    recipe_url = request.build_absolute_uri()
+    image_url = request.build_absolute_uri(recipe.image.url)
+    recipe_obj = {
+        '@type': 'Recipe',
+        'name': recipe.title,
+        'description': strip_tags(recipe.description or ''),
+        'url': recipe_url,
+        'mainEntityOfPage': recipe_url,
+        'image': [image_url],
+        'datePublished': recipe.created_at.isoformat(),
+        'dateModified': recipe.updated_at.isoformat(),
+        'author': {'@type': 'Organization', 'name': SITE_NAME},
+        'publisher': {
+            '@type': 'Organization',
+            'name': SITE_NAME,
+            'url': request.build_absolute_uri('/'),
+        },
+        'keywords': ', '.join(recipe.keyword_list),
+    }
+    if recipe.category:
+        recipe_obj['recipeCategory'] = recipe.category.name
+
+    ingredients = text_lines(recipe.ingredients)
+    if ingredients:
+        recipe_obj['recipeIngredient'] = ingredients
+
+    steps = text_lines(recipe.steps)
+    if steps:
+        recipe_obj['recipeInstructions'] = [
+            {'@type': 'HowToStep', 'position': position, 'text': line}
+            for position, line in enumerate(steps, start=1)
+        ]
+
+    if recipe.video_youtube:
+        recipe_obj['video'] = {
+            '@type': 'VideoObject',
+            'name': recipe.title,
+            'description': strip_tags(recipe.description or recipe.title),
+            'thumbnailUrl': [image_url],
+            'uploadDate': recipe.created_at.isoformat(),
+            'contentUrl': recipe.video_youtube,
+            'embedUrl': youtube_embed(recipe.video_youtube),
+        }
+
+    breadcrumb_items = [
+        {
+            '@type': 'ListItem',
+            'position': 1,
+            'name': str(_('Home')),
+            'item': request.build_absolute_uri('/'),
+        },
+    ]
+    if recipe.category:
+        breadcrumb_items.append({
+            '@type': 'ListItem',
+            'position': 2,
+            'name': recipe.category.name,
+            'item': request.build_absolute_uri(f'/?cat={recipe.category.slug}'),
+        })
+    breadcrumb_items.append({
+        '@type': 'ListItem',
+        'position': len(breadcrumb_items) + 1,
+        'name': recipe.title,
+        'item': recipe_url,
+    })
+    recipe_ld = json_ld({
+        '@context': 'https://schema.org',
+        '@graph': [
+            recipe_obj,
+            {'@type': 'BreadcrumbList', 'itemListElement': breadcrumb_items},
+        ],
+    })
+
     return render(request, 'detail.html', {
         'recipe': recipe,
         'related': related,
+        'recipe_ld': recipe_ld,
     })
+
+
+def robots_txt(request):
+    """Dynamic robots.txt so the sitemap URL always matches the live domain."""
+    lines = [
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /panel/',
+        'Disallow: /django-admin/',
+        'Disallow: /set-lang/',
+        '',
+        f'Sitemap: {request.build_absolute_uri("/sitemap.xml")}',
+    ]
+    return HttpResponse('\n'.join(lines), content_type='text/plain; charset=utf-8')
 
 
 # ----------------------------------------------------------------------

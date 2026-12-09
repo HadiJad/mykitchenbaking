@@ -11,6 +11,7 @@ IMPORTANT (for future maintenance):
 ====================================================
 """
 
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -31,6 +32,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sitemaps',
     'recipes.apps.RecipesConfig',
 ]
 
@@ -101,6 +103,18 @@ LOGOUT_REDIRECT_URL = 'home'
 # served over HTTPS (e.g. behind Cloudflare) looks like HTTP to Django and the
 # CSRF Origin check rejects the login form.
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# Browser security / SEO hygiene. HSTS is set by Nginx on the HTTPS server so
+# it is only sent over a real TLS connection.
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+X_FRAME_OPTIONS = 'DENY'
+SESSION_COOKIE_HTTPONLY = True
+
+# Optional: Google Search Console verification token. Set the environment
+# variable GOOGLE_SITE_VERIFICATION (or paste the token here) and the
+# <meta name="google-site-verification"> tag is rendered automatically.
+GOOGLE_SITE_VERIFICATION = os.environ.get('GOOGLE_SITE_VERIFICATION', '')
 
 # ------------------------------------------------------------------
 # Internationalisation - 4 languages

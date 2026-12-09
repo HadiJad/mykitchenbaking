@@ -13,7 +13,8 @@ a promo video section and SEO hashtags — plus a friendly management panel.
 upload the site logo and the promo video at `/panel/settings/`,
 a "?" help button on every panel page explains what to do
 **SEO:** hashtags are used only for `<meta name="keywords">` — visitors never see them
-**Docs:** `docs/DOCUMENTATION_FA.md` (فارسی) · `docs/DOCUMENTATION_EN.md` (English)
+**Docs:** `docs/DOCUMENTATION_FA.md` (فارسی) · `docs/DOCUMENTATION_EN.md` (English) ·
+`docs/SEO_GUIDE.md` (SEO & YouTube checklist) · `docs/DOMAIN_HTTPS.md` (domain + HTTPS)
 
 ## Quick install on Ubuntu
 

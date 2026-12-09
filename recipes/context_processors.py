@@ -9,6 +9,9 @@ Adds site-wide values to every template context:
 - LANGUAGES_FULL : the 4 site languages for the switcher
 """
 from django.conf import settings
+from django.utils.translation import get_language
+
+from .seo import json_ld
 
 
 SITE_NAME = 'My Kitchen Baking'
@@ -40,12 +43,45 @@ def site_info(request):
         logo_url = ''
         site_settings = None
 
+    # Site-wide structured data (WebSite + Organization). Per-page JSON-LD
+    # (e.g. a Recipe) is added by the views/templates on top of this.
+    site_url = request.build_absolute_uri('/') if request else '/'
+    logo_absolute = request.build_absolute_uri(logo_url) if (request and logo_url) else ''
+    website_ld = {
+        '@type': 'WebSite',
+        '@id': f'{site_url}#website',
+        'url': site_url,
+        'name': SITE_NAME,
+        'inLanguage': get_language() or settings.LANGUAGE_CODE,
+        'potentialAction': {
+            '@type': 'SearchAction',
+            'target': f'{site_url}?q={{search_term_string}}',
+            'query-input': 'required name=search_term_string',
+        },
+    }
+    organization_ld = {
+        '@type': 'Organization',
+        '@id': f'{site_url}#organization',
+        'name': SITE_NAME,
+        'url': site_url,
+        'sameAs': [SITE_YOUTUBE, SITE_TIKTOK],
+    }
+    if logo_absolute:
+        organization_ld['logo'] = {'@type': 'ImageObject', 'url': logo_absolute}
+    site_json_ld = json_ld({
+        '@context': 'https://schema.org',
+        '@graph': [website_ld, organization_ld],
+    })
+
     return {
         'SITE_NAME': SITE_NAME,
         'SITE_YOUTUBE': SITE_YOUTUBE,
         'SITE_TIKTOK': SITE_TIKTOK,
         'SITE_LOGO_URL': logo_url,
         'SITE_SETTINGS': site_settings,
+        'SITE_URL': site_url,
+        'SITE_JSON_LD': site_json_ld,
+        'GOOGLE_SITE_VERIFICATION': getattr(settings, 'GOOGLE_SITE_VERIFICATION', ''),
         'LANGUAGES_FULL': settings.LANGUAGES,
         'LANGUAGE_MENU': LANGUAGE_MENU,
         'ASSET_VERSION': getattr(settings, 'ASSET_VERSION', '1'),

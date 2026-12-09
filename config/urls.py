@@ -8,11 +8,24 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
+from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path, re_path
 from django.views.static import serve as static_serve
 
+from recipes.sitemaps import RecipeSitemap, StaticViewSitemap
+from recipes.views import robots_txt
+
+sitemaps = {
+    'static': StaticViewSitemap,
+    'recipes': RecipeSitemap,
+}
+
 urlpatterns = [
     path('django-admin/', admin.site.urls),
+
+    # SEO endpoints
+    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='sitemap'),
+    path('robots.txt', robots_txt, name='robots_txt'),
 
     # Panel login / logout (custom template)
     path('panel/login/', auth_views.LoginView.as_view(

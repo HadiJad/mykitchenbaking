@@ -6,7 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
     <meta name="description" content="{% block meta_description %}{% trans 'Delicious recipes with photos and full preparation steps.' %}{% endblock %}">
-    <meta name="keywords" content="{% block meta_keywords %}{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}recipes, cakes, pastries, baking, dessert, food{% endblock %}">
+    <link rel="canonical" href="{% block canonical_url %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}">
+    {% if '/panel/' in request.path or '/django-admin/' in request.path %}
+        <meta name="robots" content="noindex, nofollow">
+    {% else %}
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    {% endif %}
+    {% if GOOGLE_SITE_VERIFICATION %}<meta name="google-site-verification" content="{{ GOOGLE_SITE_VERIFICATION }}">{% endif %}
+    <meta name="author" content="{{ SITE_NAME }}">
+    <link rel="sitemap" type="application/xml" href="{% url 'sitemap' %}">
+
+    {# Open Graph (Facebook, LinkedIn, WhatsApp, Google) #}
+    <meta property="og:site_name" content="{{ SITE_NAME }}">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}{{ SITE_NAME }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{% trans 'Delicious recipes with photos and full preparation steps.' %}{% endblock %}">
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta property="og:image" content="{% block og_image %}{% if SITE_LOGO_URL %}{{ request.scheme }}://{{ request.get_host }}{{ SITE_LOGO_URL }}{% endif %}{% endblock %}">
+    <meta property="og:locale" content="{{ LANGUAGE_CODE }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    {# Site-wide structured data: WebSite + Organization #}
+    {% if SITE_JSON_LD %}<script type="application/ld+json">{{ SITE_JSON_LD|safe }}</script>{% endif %}
+    {% block extra_head %}{% endblock %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
