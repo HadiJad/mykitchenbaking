@@ -18,6 +18,8 @@ MANAGEMENT PANEL (/panel/, staff only)
 - panel_settings  : site logo + promo video (SiteSettings)
 ====================================================
 """
+from xml.sax.saxutils import escape as xml_escape
+
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
@@ -28,13 +30,13 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.html import strip_tags
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.utils.translation import check_for_language, gettext_lazy as _
+from django.utils.translation import check_for_language, get_language, gettext_lazy as _
 from django.views.decorators.http import require_POST
 
 from .context_processors import SITE_NAME
 from .forms import CategoryForm, RecipeForm, SiteSettingsForm
 from .models import Category, Recipe, SiteSettings
-from .seo import json_ld, text_lines, youtube_embed
+from .seo import json_ld, public_base_url, text_lines, youtube_embed
 
 # The searchable (translated) fields - used to build the search query.
 _SEARCH_FIELDS = ('title', 'description', 'ingredients', 'hashtags')
@@ -69,23 +71,46 @@ def home(request):
     page_obj = paginator.get_page(request.GET.get('page'))
 
     displayed = list(page_obj.object_list)
-    home_ld = ''
+    base_url = public_base_url(request)
+    home_graph = []
+
     if displayed:
-        home_ld = json_ld({
-            '@context': 'https://schema.org',
+        home_graph.append({
             '@type': 'ItemList',
             'name': str(_('Latest recipes')),
             'itemListElement': [
                 {
                     '@type': 'ListItem',
                     'position': position,
-                    'url': request.build_absolute_uri(
-                        reverse('recipe_detail', args=[recipe.pk])
-                    ),
+                    'url': base_url + reverse('recipe_detail', args=[recipe.pk]),
                     'name': recipe.title,
                 }
                 for position, recipe in enumerate(displayed, start=1)
             ],
+        })
+
+    # VideoObject for the promo video uploaded in the panel. Only emitted
+    # when there is a thumbnail (the site logo), because Google requires one.
+    site_settings = SiteSettings.load()
+    if site_settings.promo_video and site_settings.logo:
+        home_graph.append({
+            '@type': 'VideoObject',
+            'name': str(_('Our introduction video')),
+            'description': str(_(
+                'Watch this short video to see what you will find on this site: '
+                'step-by-step recipes with photos and video guides.'
+            )),
+            'thumbnailUrl': [f'{base_url}{site_settings.logo.url}'],
+            'uploadDate': site_settings.updated_at.isoformat(),
+            'contentUrl': f'{base_url}{site_settings.promo_video.url}',
+            'url': f'{base_url}/',
+        })
+
+    home_ld = ''
+    if home_graph:
+        home_ld = json_ld({
+            '@context': 'https://schema.org',
+            '@graph': home_graph,
         })
 
     context = {
@@ -106,22 +131,29 @@ def recipe_detail(request, pk):
         .exclude(pk=recipe.pk)[:3]
     )
 
-    recipe_url = request.build_absolute_uri()
-    image_url = request.build_absolute_uri(recipe.image.url)
+    base_url = public_base_url(request)
+    recipe_url = f'{base_url}{reverse("recipe_detail", args=[recipe.pk])}'
+    image_url = f'{base_url}{recipe.image.url}'
     recipe_obj = {
         '@type': 'Recipe',
         'name': recipe.title,
         'description': strip_tags(recipe.description or ''),
         'url': recipe_url,
-        'mainEntityOfPage': recipe_url,
+        'mainEntityOfPage': {'@type': 'WebPage', '@id': recipe_url},
         'image': [image_url],
         'datePublished': recipe.created_at.isoformat(),
         'dateModified': recipe.updated_at.isoformat(),
-        'author': {'@type': 'Organization', 'name': SITE_NAME},
+        'inLanguage': get_language() or settings.LANGUAGE_CODE,
+        'isAccessibleForFree': True,
+        'author': {
+            '@type': 'Organization',
+            'name': SITE_NAME,
+            'url': f'{base_url}/',
+        },
         'publisher': {
             '@type': 'Organization',
             'name': SITE_NAME,
-            'url': request.build_absolute_uri('/'),
+            'url': f'{base_url}/',
         },
         'keywords': ', '.join(recipe.keyword_list),
     }
@@ -139,15 +171,21 @@ def recipe_detail(request, pk):
             for position, line in enumerate(steps, start=1)
         ]
 
-    if recipe.video_youtube:
+    embed_url = youtube_embed(recipe.video_youtube)
+    if 'youtube.com/embed/' in embed_url:
         recipe_obj['video'] = {
             '@type': 'VideoObject',
             'name': recipe.title,
             'description': strip_tags(recipe.description or recipe.title),
             'thumbnailUrl': [image_url],
             'uploadDate': recipe.created_at.isoformat(),
-            'contentUrl': recipe.video_youtube,
-            'embedUrl': youtube_embed(recipe.video_youtube),
+            'url': recipe_url,
+            'embedUrl': embed_url,
+            'publisher': {
+                '@type': 'Organization',
+                'name': SITE_NAME,
+                'url': f'{base_url}/',
+            },
         }
 
     breadcrumb_items = [
@@ -155,7 +193,7 @@ def recipe_detail(request, pk):
             '@type': 'ListItem',
             'position': 1,
             'name': str(_('Home')),
-            'item': request.build_absolute_uri('/'),
+            'item': f'{base_url}/',
         },
     ]
     if recipe.category:
@@ -163,7 +201,7 @@ def recipe_detail(request, pk):
             '@type': 'ListItem',
             'position': 2,
             'name': recipe.category.name,
-            'item': request.build_absolute_uri(f'/?cat={recipe.category.slug}'),
+            'item': f'{base_url}/?cat={recipe.category.slug}',
         })
     breadcrumb_items.append({
         '@type': 'ListItem',
@@ -187,7 +225,8 @@ def recipe_detail(request, pk):
 
 
 def robots_txt(request):
-    """Dynamic robots.txt so the sitemap URL always matches the live domain."""
+    """Dynamic robots.txt so the sitemap URLs always match the live domain."""
+    base = public_base_url(request)
     lines = [
         'User-agent: *',
         'Allow: /',
@@ -195,9 +234,61 @@ def robots_txt(request):
         'Disallow: /django-admin/',
         'Disallow: /set-lang/',
         '',
-        f'Sitemap: {request.build_absolute_uri("/sitemap.xml")}',
+        f'Sitemap: {base}/sitemap.xml',
+        f'Sitemap: {base}/video-sitemap.xml',
     ]
     return HttpResponse('\n'.join(lines), content_type='text/plain; charset=utf-8')
+
+
+def video_sitemap(request):
+    """Google video sitemap for recipes that have a YouTube video.
+
+    A video sitemap helps Google discover and index the embedded videos and
+    can show them in the Video tab / video rich results. Only recipes with a
+    valid YouTube link are included.
+    """
+    base = public_base_url(request)
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+        '        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">',
+    ]
+
+    recipes = (
+        Recipe.objects.filter(is_published=True)
+        .exclude(video_youtube='')
+        .order_by('-created_at')
+    )
+    for recipe in recipes:
+        if not recipe.image or not recipe.video_youtube:
+            continue
+        embed_url = youtube_embed(recipe.video_youtube)
+        if 'youtube.com/embed/' not in embed_url:
+            continue
+
+        page_url = f'{base}{reverse("recipe_detail", args=[recipe.pk])}'
+        thumbnail_url = f'{base}{recipe.image.url}'
+        title = recipe.title or 'Recipe video'
+        description = strip_tags(recipe.description or title)[:2000]
+
+        lines.extend([
+            '  <url>',
+            f'    <loc>{xml_escape(page_url)}</loc>',
+            '    <video:video>',
+            f'      <video:thumbnail_loc>{xml_escape(thumbnail_url)}</video:thumbnail_loc>',
+            f'      <video:title>{xml_escape(title)}</video:title>',
+            f'      <video:description>{xml_escape(description)}</video:description>',
+            f'      <video:player_loc>{xml_escape(embed_url)}</video:player_loc>',
+            f'      <video:publication_date>{xml_escape(recipe.created_at.isoformat())}</video:publication_date>',
+            '      <video:family_friendly>yes</video:family_friendly>',
+            '      <video:live>no</video:live>',
+        ])
+        for tag in recipe.keyword_list[:10]:
+            lines.append(f'      <video:tag>{xml_escape(tag)}</video:tag>')
+        lines.extend(['    </video:video>', '  </url>'])
+
+    lines.append('</urlset>')
+    return HttpResponse('\n'.join(lines), content_type='application/xml; charset=utf-8')
 
 
 # ----------------------------------------------------------------------

@@ -13,7 +13,7 @@ from django.urls import include, path, re_path
 from django.views.static import serve as static_serve
 
 from recipes.sitemaps import RecipeSitemap, StaticViewSitemap
-from recipes.views import robots_txt
+from recipes.views import robots_txt, video_sitemap
 
 sitemaps = {
     'static': StaticViewSitemap,
@@ -25,6 +25,7 @@ urlpatterns = [
 
     # SEO endpoints
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='sitemap'),
+    path('video-sitemap.xml', video_sitemap, name='video_sitemap'),
     path('robots.txt', robots_txt, name='robots_txt'),
 
     # Panel login / logout (custom template)

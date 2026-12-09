@@ -4,22 +4,37 @@
 {% block title %}{{ recipe.title }} | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}{{ recipe.description|striptags|truncatechars:150 }}{% endblock %}
 {% block meta_keywords %}{{ recipe.keyword_list|join:', ' }}{% endblock %}
-{% block canonical_url %}{{ request.scheme }}://{{ request.get_host }}{% url 'recipe_detail' recipe.pk %}{% endblock %}
+{% block canonical_url %}{{ SITE_SCHEME }}://{{ request.get_host }}{% url 'recipe_detail' recipe.pk %}{% endblock %}
 {% block og_type %}article{% endblock %}
 {% block og_title %}{{ recipe.title }} | {{ SITE_NAME }}{% endblock %}
 {% block og_description %}{{ recipe.description|striptags|truncatechars:150 }}{% endblock %}
-{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{{ recipe.image.url }}{% endblock %}
+{% block og_image %}{{ SITE_SCHEME }}://{{ request.get_host }}{{ recipe.image.url }}{% endblock %}
+{% block og_image_alt %}{{ recipe.title }}{% endblock %}
+{% block twitter_title %}{{ recipe.title }} | {{ SITE_NAME }}{% endblock %}
+{% block twitter_description %}{{ recipe.description|striptags|truncatechars:150 }}{% endblock %}
+{% block twitter_image %}{{ SITE_SCHEME }}://{{ request.get_host }}{{ recipe.image.url }}{% endblock %}
+{% block og_video %}{% if recipe.youtube_embed_url %}<meta property="og:video" content="{{ recipe.youtube_embed_url }}">{% endif %}{% endblock %}
 {% block extra_head %}<script type="application/ld+json">{{ recipe_ld|safe }}</script>{% endblock %}
 
 {% block content %}
 <div class="container page-body">
+    <nav class="breadcrumbs" aria-label="{% trans 'Breadcrumb' %}">
+        <a href="{% url 'home' %}">{% trans 'Home' %}</a>
+        {% if recipe.category %}
+            <span aria-hidden="true">›</span>
+            <a href="{% url 'home' %}?cat={{ recipe.category.slug }}">{{ recipe.category.name }}</a>
+        {% endif %}
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{{ recipe.title }}</span>
+    </nav>
+
     <article class="detail">
         <div class="detail-media">
-            <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}">
+            <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}" fetchpriority="high" decoding="async">
         </div>
 
         <header class="detail-head">
-            {% if recipe.category %}<a class="chip chip--small" href="?cat={{ recipe.category.slug }}">{{ recipe.category.name }}</a>{% endif %}
+            {% if recipe.category %}<a class="chip chip--small" href="{% url 'home' %}?cat={{ recipe.category.slug }}">{{ recipe.category.name }}</a>{% endif %}
             <h1 class="detail-title">{{ recipe.title }}</h1>
             {% if recipe.description %}<p class="detail-desc">{{ recipe.description }}</p>{% endif %}
         </header>
@@ -80,7 +95,7 @@
                     {% for r in related %}
                         <article class="card card--compact">
                             <a href="{% url 'recipe_detail' r.pk %}" class="card-media">
-                                <img src="{{ r.image.url }}" alt="{{ r.title }}" loading="lazy">
+                                <img src="{{ r.image.url }}" alt="{{ r.title }}" loading="lazy" decoding="async">
                             </a>
                             <div class="card-body">
                                 <h3 class="card-title"><a href="{% url 'recipe_detail' r.pk %}">{{ r.title }}</a></h3>

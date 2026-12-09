@@ -112,6 +112,18 @@ class Recipe(models.Model):
         return [h.strip() for h in raw.replace(',', ' ').split() if h.strip()]
 
     @property
+    def youtube_embed_url(self):
+        """Embed URL when video_youtube is a real YouTube video link, else ''.
+
+        Search-result URLs (…/results?search_query=…) are not videos, so they
+        are excluded from Open Graph / structured data to keep SEO valid.
+        """
+        from .seo import youtube_embed
+
+        url = youtube_embed(self.video_youtube)
+        return url if 'youtube.com/embed/' in url else ''
+
+    @property
     def video_links(self):
         """Only the video links the admin actually filled - in order.
 

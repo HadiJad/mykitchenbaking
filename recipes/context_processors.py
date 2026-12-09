@@ -11,7 +11,7 @@ Adds site-wide values to every template context:
 from django.conf import settings
 from django.utils.translation import get_language
 
-from .seo import json_ld
+from .seo import json_ld, public_base_url, public_scheme
 
 
 SITE_NAME = 'My Kitchen Baking'
@@ -45,8 +45,9 @@ def site_info(request):
 
     # Site-wide structured data (WebSite + Organization). Per-page JSON-LD
     # (e.g. a Recipe) is added by the views/templates on top of this.
-    site_url = request.build_absolute_uri('/') if request else '/'
-    logo_absolute = request.build_absolute_uri(logo_url) if (request and logo_url) else ''
+    site_base = public_base_url(request) if request else ''
+    site_url = f'{site_base}/' if site_base else '/'
+    logo_absolute = f'{site_base}{logo_url}' if (site_base and logo_url) else ''
     website_ld = {
         '@type': 'WebSite',
         '@id': f'{site_url}#website',
@@ -80,6 +81,7 @@ def site_info(request):
         'SITE_LOGO_URL': logo_url,
         'SITE_SETTINGS': site_settings,
         'SITE_URL': site_url,
+        'SITE_SCHEME': public_scheme(),
         'SITE_JSON_LD': site_json_ld,
         'GOOGLE_SITE_VERIFICATION': getattr(settings, 'GOOGLE_SITE_VERIFICATION', ''),
         'LANGUAGES_FULL': settings.LANGUAGES,

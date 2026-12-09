@@ -1,6 +1,11 @@
 # My Kitchen Baking — Recipe website (Django)
 
-**Live site:** https://mykitchenbaking.tedarts.top
+**Live site:** http://mykitchenbaking.tedarts.top
+
+> The site is **HTTP-first**: Nginx does not redirect to HTTPS and canonical /
+> sitemap URLs use `http://`. To make HTTP reachable through Cloudflare, turn
+> off **Always Use HTTPS** in the Cloudflare dashboard. Full steps and how to
+> restore HTTPS later: `docs/DOMAIN_HTTP.md`.
 
 A multilingual recipe website (cakes, pastries & food) with photos, ingredients,
 preparation steps, social video links (YouTube / TikTok / Instagram / Facebook),
@@ -14,7 +19,7 @@ upload the site logo and the promo video at `/panel/settings/`,
 a "?" help button on every panel page explains what to do
 **SEO:** hashtags are used only for `<meta name="keywords">` — visitors never see them
 **Docs:** `docs/DOCUMENTATION_FA.md` (فارسی) · `docs/DOCUMENTATION_EN.md` (English) ·
-`docs/SEO_GUIDE.md` (SEO & YouTube checklist) · `docs/DOMAIN_HTTPS.md` (domain + HTTPS)
+`docs/SEO_GUIDE.md` (SEO & YouTube checklist) · `docs/DOMAIN_HTTP.md` (domain + HTTP setup)
 
 ## Quick install on Ubuntu
 

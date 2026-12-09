@@ -99,13 +99,24 @@ LOGIN_URL = 'panel_login'
 LOGIN_REDIRECT_URL = 'panel_dashboard'
 LOGOUT_REDIRECT_URL = 'home'
 
-# Nginx passes the original scheme in X-Forwarded-Proto. Without this, a site
-# served over HTTPS (e.g. behind Cloudflare) looks like HTTP to Django and the
-# CSRF Origin check rejects the login form.
-SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+# ------------------------------------------------------------------
+# Public site scheme: HTTP (HTTPS is not forced any more)
+# ------------------------------------------------------------------
+# The site is now served over plain HTTP. This value is used for canonical
+# URLs, Open Graph tags, the XML sitemaps and robots.txt so every URL stays
+# consistent on http://. If you ever re-enable TLS, set SITE_SCHEME=https
+# (environment variable) or change the default below.
+SITE_SCHEME = os.environ.get('SITE_SCHEME', 'http')
 
-# Browser security / SEO hygiene. HSTS is set by Nginx on the HTTPS server so
-# it is only sent over a real TLS connection.
+# Do NOT tell Django to trust X-Forwarded-Proto=https: behind a proxy that
+# sends "https" it would generate https:// canonical URLs even though the
+# public site is HTTP. When HTTP is the public scheme, keep this disabled.
+# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+SECURE_SSL_REDIRECT = False
+
+# Browser security / SEO hygiene. No HSTS is sent because the site is HTTP;
+# HSTS would force browsers back to HTTPS and break an HTTP-only setup.
+SECURE_HSTS_SECONDS = 0
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
 X_FRAME_OPTIONS = 'DENY'
@@ -157,7 +168,7 @@ WHITENOISE_COMPRESS_LEVEL = 9
 # Bump this version whenever style.css / app.js change: it is appended
 # to the asset URLs (?v=...) so browsers fetch the new files instead of
 # an old cached copy (very common cause of "style does not load").
-ASSET_VERSION = '3.5'
+ASSET_VERSION = '3.6'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'

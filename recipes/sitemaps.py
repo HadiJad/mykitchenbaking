@@ -5,17 +5,21 @@ XML sitemap entries for search engines:
 - the home page
 - every published recipe
 
-The project is served over HTTPS, so all sitemap URLs use the https scheme.
+The public scheme comes from settings.SITE_SCHEME (http by default), so the
+sitemap always matches the URLs visitors actually use.
 ====================================================
 """
+from django.conf import settings
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
 from .models import Recipe
 
+PUBLIC_PROTOCOL = getattr(settings, 'SITE_SCHEME', 'http')
+
 
 class StaticViewSitemap(Sitemap):
-    protocol = 'https'
+    protocol = PUBLIC_PROTOCOL
     changefreq = 'daily'
     priority = 1.0
 
@@ -27,7 +31,7 @@ class StaticViewSitemap(Sitemap):
 
 
 class RecipeSitemap(Sitemap):
-    protocol = 'https'
+    protocol = PUBLIC_PROTOCOL
     changefreq = 'weekly'
     priority = 0.8
 

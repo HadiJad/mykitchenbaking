@@ -8,6 +8,24 @@ clean, valid SEO data (JSON-LD, sitemaps, video embeds).
 import json
 from urllib.parse import parse_qs, urlparse
 
+from django.conf import settings
+
+
+def public_scheme():
+    """Public URL scheme used everywhere (http unless overridden)."""
+    return getattr(settings, 'SITE_SCHEME', 'http')
+
+
+def public_base_url(request=None):
+    """Build the canonical origin, e.g. http://example.com (no trailing slash).
+
+    The scheme always comes from SITE_SCHEME so an upstream proxy that sends
+    X-Forwarded-Proto=https cannot silently turn HTTP pages into HTTPS ones.
+    """
+    host = request.get_host() if request is not None else ''
+    scheme = public_scheme()
+    return f'{scheme}://{host}' if host else scheme
+
 
 def text_lines(value):
     """Split a multiline text into a clean list of non-empty lines."""

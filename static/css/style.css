@@ -739,6 +739,25 @@ h3 { font-size: 1.272rem; }
 /* ==================================================================
    11) DETAIL PAGE
    ================================================================== */
+.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem;
+    margin-bottom: var(--sp-2);
+    color: var(--muted);
+    font-size: var(--t--1);
+}
+.breadcrumbs a { color: var(--primary); text-decoration: none; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs span[aria-current="page"] {
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 60ch;
+}
+
 .detail-media {
     aspect-ratio: var(--phi);
     border-radius: var(--r-4);
