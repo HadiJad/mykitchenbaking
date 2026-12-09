@@ -1,0 +1,427 @@
+# My Kitchen Baking translation catalog - ar
+msgid ""
+msgstr ""
+"Project-Id-Version: My Kitchen Baking 2.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "Home"
+msgstr "الرئيسية"
+
+msgid "Management panel"
+msgstr "لوحة الإدارة"
+
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Main navigation"
+msgstr "القائمة الرئيسية"
+
+msgid "Toggle dark / light mode"
+msgstr "تبديل الوضع الليلي / النهاري"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "All rights reserved."
+msgstr "جميع الحقوق محفوظة."
+
+msgid "Cakes, pastries and food — with photos and full preparation steps."
+msgstr "الكعك والمعجنات والأطباق — مع صور وخطوات تحضير كاملة."
+
+msgid "Delicious recipes with photos and full preparation steps."
+msgstr "وصفات لذيذة مع صور وخطوات تحضير كاملة."
+
+msgid "Delicious recipes, beautifully presented"
+msgstr "وصفات لذيذة بعرض جذاب"
+
+msgid "Search recipes…"
+msgstr "البحث في الوصفات…"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "View recipe"
+msgstr "عرض الوصفة"
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "Pagination"
+msgstr "ترقيم الصفحات"
+
+msgid "No recipes found."
+msgstr "لم يتم العثور على وصفات."
+
+msgid "Try another search term or category."
+msgstr "جرّب كلمة بحث أخرى أو فئة أخرى."
+
+msgid "Back to home"
+msgstr "العودة إلى الرئيسية"
+
+msgid "Page not found"
+msgstr "الصفحة غير موجودة"
+
+msgid "The page you are looking for does not exist."
+msgstr "الصفحة التي تبحث عنها غير موجودة."
+
+msgid "Server error"
+msgstr "خطأ في الخادم"
+
+msgid "Something went wrong on our side. Please try again later."
+msgstr "حدث خطأ من جهتنا. يُرجى المحاولة لاحقاً."
+
+msgid "Info"
+msgstr "معلومات"
+
+msgid "Ingredients"
+msgstr "المكونات"
+
+msgid "Preparation steps"
+msgstr "خطوات التحضير"
+
+msgid "Published on"
+msgstr "نُشرت في"
+
+msgid "Related recipes"
+msgstr "وصفات ذات صلة"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Add category"
+msgstr "إضافة فئة"
+
+msgid "Categories"
+msgstr "الفئات"
+
+msgid "Category"
+msgstr "الفئة"
+
+msgid "Created at"
+msgstr "تاريخ الإنشاء"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Hidden"
+msgstr "مخفية"
+
+msgid "New recipe"
+msgstr "وصفة جديدة"
+
+msgid "No categories yet."
+msgstr "لا توجد فئات بعد."
+
+msgid "No recipes yet. Create your first recipe."
+msgstr "لا توجد وصفات بعد. أنشئ أول وصفة لك."
+
+msgid "Published"
+msgstr "منشورة"
+
+msgid "Recipes"
+msgstr "الوصفات"
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "Total recipes"
+msgstr "إجمالي الوصفات"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Delete recipe"
+msgstr "حذف الوصفة"
+
+msgid "Yes, delete"
+msgstr "نعم، احذف"
+
+msgid "Back to panel"
+msgstr "العودة إلى اللوحة"
+
+msgid "Edit recipe"
+msgstr "تعديل الوصفة"
+
+msgid "Fill in at least one language. Other languages fall back to it automatically."
+msgstr "املأ لغة واحدة على الأقل. أما اللغات الأخرى فتعود إليها تلقائياً."
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Tips"
+msgstr "نصائح"
+
+msgid "Panel login"
+msgstr "تسجيل الدخول إلى اللوحة"
+
+msgid "Log in to manage recipes, photos, videos and site settings."
+msgstr "سجّل الدخول لإدارة الوصفات والصور والفيديوهات وإعدادات الموقع."
+
+msgid "Invalid username or password. Please try again."
+msgstr "اسم المستخدم أو كلمة المرور غير صحيحة. يُرجى المحاولة مرة أخرى."
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "%(counter)s recipes found"
+msgstr "عُثر على %(counter)s وصفة"
+
+msgid "in “%(name)s”"
+msgstr "في «%(name)s»"
+
+msgid "Page %(num)s of %(total)s"
+msgstr "صفحة %(num)s من %(total)s"
+
+msgid "Are you sure you want to delete “%(title)s”? This cannot be undone."
+msgstr "هل تريد بالتأكيد حذف «%(title)s»؟ لا يمكن التراجع عن هذا الإجراء."
+
+msgid "Delete the category “%(name)s”?"
+msgstr "هل تريد حذف الفئة «%(name)s»؟"
+
+msgid "Please fix the errors in the form."
+msgstr "يُرجى تصحيح الأخطاء في النموذج."
+
+msgid "Please enter the title in at least one language."
+msgstr "يُرجى إدخال العنوان في لغة واحدة على الأقل."
+
+msgid "The category \"%s\" was deleted."
+msgstr "تم حذف الفئة «%s»."
+
+msgid "The category was added."
+msgstr "تمت إضافة الفئة."
+
+msgid "The recipe \"%s\" was created successfully."
+msgstr "تم إنشاء الوصفة «%s» بنجاح."
+
+msgid "The recipe \"%s\" was deleted."
+msgstr "تم حذف الوصفة «%s»."
+
+msgid "The recipe \"%s\" was updated successfully."
+msgstr "تم تحديث الوصفة «%s» بنجاح."
+
+msgid "Published (visible on the site)"
+msgstr "منشورة (مرئية على الموقع)"
+
+msgid "Category name"
+msgstr "اسم الفئة"
+
+msgid "Comma separated, e.g.: cake, chocolate, dessert"
+msgstr "مفصولة بفواصل، مثال: كعك، شوكولاتة، حلويات"
+
+msgid "Display order"
+msgstr "ترتيب العرض"
+
+msgid "One item per line."
+msgstr "عنصر واحد في كل سطر."
+
+msgid "One step per line."
+msgstr "خطوة واحدة في كل سطر."
+
+msgid "Photo"
+msgstr "صورة"
+
+msgid "SEO hashtags"
+msgstr "هاشتاقات SEO"
+
+msgid "Shown on the card and used as SEO description."
+msgstr "تظهر على البطاقة وتُستخدم كوصف SEO."
+
+msgid "Slug"
+msgstr "المُعرّف"
+
+msgid "Short description"
+msgstr "وصف مختصر"
+
+msgid "Updated at"
+msgstr "تاريخ التحديث"
+
+msgid "Recipe"
+msgstr "وصفة"
+
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+msgid "Got it"
+msgstr "حسناً، فهمت"
+
+msgid "Watch the video"
+msgstr "شاهد الفيديو"
+
+msgid "Our introduction video"
+msgstr "فيديو التعريف بنا"
+
+msgid "Watch this short video to see what you will find on this site: step-by-step recipes with photos and video guides."
+msgstr "شاهد هذا الفيديو القصير لترى ما ستجده في هذا الموقع: وصفات خطوة بخطوة مع صور وأدلة فيديو."
+
+msgid "Browse recipes"
+msgstr "تصفّح الوصفات"
+
+msgid "Help for this page"
+msgstr "مساعدة هذه الصفحة"
+
+msgid "Site settings"
+msgstr "إعدادات الموقع"
+
+msgid "Logo uploaded"
+msgstr "تم رفع الشعار"
+
+msgid "No logo yet"
+msgstr "لا يوجد شعار بعد"
+
+msgid "Promo video uploaded"
+msgstr "تم رفع الفيديو الترويجي"
+
+msgid "No promo video yet"
+msgstr "لا يوجد فيديو ترويجي بعد"
+
+msgid "Logo & promo video settings"
+msgstr "إعدادات الشعار والفيديو الترويجي"
+
+msgid "Site logo"
+msgstr "شعار الموقع"
+
+msgid "Promo video"
+msgstr "الفيديو الترويجي"
+
+msgid "Last updated"
+msgstr "آخر تحديث"
+
+msgid "Recommended: square image, JPG or PNG, at least 256×256 px (max 2 MB)."
+msgstr "موصى به: صورة مربعة، JPG أو PNG، بحد أدنى ٢٥٦×٢٥٦ بكسل (بحد أقصى ٢ ميجابايت)."
+
+msgid "MP4 or WebM, max ~50 MB. Shown on the home page."
+msgstr "MP4 أو WebM، بحد أقصى ٥٠ ميجابايت تقريباً. يظهر في الصفحة الرئيسية."
+
+msgid "YouTube"
+msgstr "يوتيوب"
+
+msgid "TikTok"
+msgstr "تيك توك"
+
+msgid "Instagram"
+msgstr "إنستغرام"
+
+msgid "Facebook"
+msgstr "فيسبوك"
+
+msgid "YouTube video link"
+msgstr "رابط فيديو يوتيوب"
+
+msgid "TikTok video link"
+msgstr "رابط فيديو تيك توك"
+
+msgid "Instagram video link"
+msgstr "رابط فيديو إنستغرام"
+
+msgid "Facebook video link"
+msgstr "رابط فيديو فيسبوك"
+
+msgid "e.g. https://www.youtube.com/watch?v=…"
+msgstr "مثال: https://www.youtube.com/watch?v=…"
+
+msgid "e.g. https://www.tiktok.com/@user/video/…"
+msgstr "مثال: https://www.tiktok.com/@user/video/…"
+
+msgid "e.g. https://www.instagram.com/reel/…"
+msgstr "مثال: https://www.instagram.com/reel/…"
+
+msgid "e.g. https://www.facebook.com/watch/…"
+msgstr "مثال: https://www.facebook.com/watch/…"
+
+msgid "Video links (optional)"
+msgstr "روابط الفيديو (اختياري)"
+
+msgid "Paste the full link of each video you have. Visitors only see the platforms you fill in - the others stay hidden."
+msgstr "الصق الرابط الكامل لكل فيديو لديك. يرى الزوار فقط المنصات التي ملأتها - أما البقية فتبقى مخفية."
+
+msgid "Hashtags are NOT shown to visitors - they only improve the search ranking (SEO) of the page."
+msgstr "الهاشتاقات لا تُعرض للزوار - تُستخدم فقط لتحسين ترتيب الصفحة في البحث (SEO)."
+
+msgid "The site settings were saved."
+msgstr "تم حفظ إعدادات الموقع."
+
+msgid "From this page you manage the whole site:"
+msgstr "من هذه الصفحة تدير الموقع بالكامل:"
+
+msgid "New recipe: add a recipe with photo, ingredients, steps and optional video links. It appears on the home page immediately after saving."
+msgstr "وصفة جديدة: أضف وصفة مع صورة ومكونات وخطوات وروابط فيديو اختيارية. تظهر في الصفحة الرئيسية فوراً بعد الحفظ."
+
+msgid "Edit / Delete: change or remove any recipe from the table."
+msgstr "تعديل / حذف: غيّر أو احذف أي وصفة من الجدول."
+
+msgid "Categories: create groups (cake, pastry, food…) in all 4 languages so visitors can filter."
+msgstr "الفئات: أنشئ مجموعات (كيك، معجنات، أطباق…) بجميع اللغات الأربع ليتمكن الزوار من التصفية."
+
+msgid "Site settings: upload the site logo and the promo video from the \"Logo & promo video settings\" card."
+msgstr "إعدادات الموقع: ارفع شعار الموقع والفيديو الترويجي من بطاقة \"إعدادات الشعار والفيديو الترويجي\"."
+
+msgid "Fill every language tab of a recipe, so each visitor sees the content in their own language."
+msgstr "املأ جميع تبويبات اللغة لكل وصفة، ليراى كل زائر المحتوى بلغته."
+
+msgid "How to fill this form:"
+msgstr "كيفية تعبئة هذا النموذج:"
+
+msgid "Photo: JPG or PNG, at least 800×500 px, max 5 MB. Shown on the card and the recipe page."
+msgstr "الصورة: JPG أو PNG، بحد أدنى ٨٠٠×٥٠٠ بكسل، بحد أقصى ٥ ميجابايت. تظهر على البطاقة وصفحة الوصفة."
+
+msgid "Language tabs: open each tab (فارسی / Deutsch / English / العربية) and enter title, description, ingredients and steps in that language."
+msgstr "تبويبات اللغة: افتح كل تبويب (فارسی / Deutsch / English / العربية) وأدخل العنوان والوصف والمكونات والخطوات بتلك اللغة."
+
+msgid "Video links: paste full YouTube / TikTok / Instagram / Facebook addresses. Only the platforms you fill are shown to visitors."
+msgstr "روابط الفيديو: الصق عناوين يوتيوب / تيك توك / إنستغرام / فيسبوك الكاملة. تُعرض للزوار فقط المنصات التي ملأتها."
+
+msgid "SEO hashtags: comma separated keywords like \"cake, chocolate\". They are never displayed to visitors - only search engines see them."
+msgstr "هاشتاقات SEO: كلمات مفتاحية مفصولة بفواصل مثل \"كيك، شوكولاتة\". لا تُعرض للزوار أبداً - تراها محركات البحث فقط."
+
+msgid "Published: untick to hide the recipe from the site without deleting it."
+msgstr "منشورة: أزل العلامة لإخفاء الوصفة من الموقع دون حذفها."
+
+msgid "On this page you change the site logo and the promo video:"
+msgstr "في هذه الصفحة تغيّر شعار الموقع والفيديو الترويجي:"
+
+msgid "Site logo: square image, JPG or PNG, at least 256×256 pixels, max 2 MB. It appears in the header, the footer icon and the browser tab (favicon). The current logo can be replaced any time by uploading a new one."
+msgstr "شعار الموقع: صورة مربعة، JPG أو PNG، بحد أدنى ٢٥٦×٢٥٦ بكسل، بحد أقصى ٢ ميجابايت. يظهر في الترويسة وأيقونة التذييل وتبويب المتصفح (favicon). يمكن استبدال الشعار الحالي في أي وقت برفع صورة جديدة."
+
+msgid "Promo video: MP4 or WebM file, max about 50 MB. It is shown on the home page in a large golden-ratio layout so visitors see it first."
+msgstr "الفيديو الترويجي: ملف MP4 أو WebM، بحد أقصى ٥٠ ميجابايت تقريباً. يُعرض في الصفحة الرئيسية بتخطيط كبير ذهبي النسبة ليراى الزوار أولاً."
+
+msgid "To remove a file, tick \"Clear\" under the upload field and press Save."
+msgstr "لإزالة ملف، ضع علامة على \"Clear\" أسفل حقل الرفع واضغط حفظ."
+
+msgid "This page permanently deletes the recipe."
+msgstr "تحذف هذه الصفحة الوصفة نهائياً."
+
+msgid "\"Yes, delete\" removes the recipe, its photo and its video links for ever."
+msgstr "\"نعم، احذف\" يزيل الوصفة وصورتها وروابط الفيديو الخاصة بها للأبد."
+
+msgid "If you only want to hide the recipe temporarily, go back and untick \"Published\" in the edit form instead."
+msgstr "إذا كنت تريد إخفاء الوصفة مؤقتاً فقط، فارجع وأزل علامة \"منشورة\" في نموذج التعديل."
+
+msgid "%(counter)s recipe found"
+msgid_plural "%(counter)s recipes found"
+msgstr[0] "لم يُعثر على أي وصفة"
+msgstr[1] "عُثر على وصفة واحدة"
+msgstr[2] "عُثر على وصفتين"
+msgstr[3] "عُثر على %(counter)s وصفات"
+msgstr[4] "عُثر على %(counter)s وصفة"
+msgstr[5] "عُثر على %(counter)s وصفة"

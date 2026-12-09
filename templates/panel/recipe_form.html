@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% load i18n recipe_extras %}
+
+{% block title %}{% if is_create %}{% trans 'New recipe' %}{% else %}{% trans 'Edit recipe' %}{% endif %} | {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container page-body">
+    <div class="panel-head">
+        <h1>{% if is_create %}{% trans 'New recipe' %}{% else %}{% trans 'Edit recipe' %} — {{ recipe.title }}{% endif %}</h1>
+        <div class="panel-head-actions">
+            <button type="button" class="help-btn" data-help-target="help-recipe-form"
+                    aria-haspopup="dialog"
+                    title="{% trans 'Help for this page' %}">?</button>
+            <a class="btn btn--ghost" href="{% url 'panel_dashboard' %}">{% trans 'Back to panel' %}</a>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="recipe-form">
+        {% csrf_token %}
+
+        {# ---- Common (non translated) fields ---- #}
+        <div class="form-common golden-grid">
+            <div class="golden-main">
+                <div class="field">
+                    <label class="field-label" for="{{ form.image.id_for_label }}">{{ form.image.label }}</label>
+                    {{ form.image }}
+                    {{ form.image.errors }}
+                    {% if form.instance.image %}
+                        <div class="image-preview">
+                            <img src="{{ form.instance.image.url }}" alt="">
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="field">
+                    <label class="field-label" for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+                    {{ form.category }}
+                    {{ form.category.errors }}
+                </div>
+
+                {# ---- Optional social video links (only filled ones are shown to visitors) ---- #}
+                <fieldset class="field video-fields">
+                    <legend class="field-label">{% trans 'Video links (optional)' %}</legend>
+                    <p class="field-hint">{% trans 'Paste the full link of each video you have. Visitors only see the platforms you fill in - the others stay hidden.' %}</p>
+                    <div class="video-input-grid">
+                        <label class="video-input">
+                            <span class="video-input-name video-input-name--youtube">YouTube</span>
+                            {{ form.video_youtube }}{{ form.video_youtube.errors }}
+                        </label>
+                        <label class="video-input">
+                            <span class="video-input-name video-input-name--tiktok">TikTok</span>
+                            {{ form.video_tiktok }}{{ form.video_tiktok.errors }}
+                        </label>
+                        <label class="video-input">
+                            <span class="video-input-name video-input-name--instagram">Instagram</span>
+                            {{ form.video_instagram }}{{ form.video_instagram.errors }}
+                        </label>
+                        <label class="video-input">
+                            <span class="video-input-name video-input-name--facebook">Facebook</span>
+                            {{ form.video_facebook }}{{ form.video_facebook.errors }}
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="field field--check">
+                    {{ form.is_published }}
+                    <label for="{{ form.is_published.id_for_label }}">{{ form.is_published.label }}</label>
+                </div>
+            </div>
+            <aside class="golden-side side-card">
+                <h3>{% trans 'Tips' %}</h3>
+                <p class="muted">{% trans 'One item per line.' %}</p>
+                <p class="muted">{% trans 'One step per line.' %}</p>
+                <p class="muted">{% trans 'Fill in at least one language. Other languages fall back to it automatically.' %}</p>
+            </aside>
+        </div>
+
+        {# ---- Translated fields: one tab per language ---- #}
+        <div class="lang-tabs" data-lang-tabs>
+            <div class="tab-bar" role="tablist">
+                {% for code, name in LANGUAGES_FULL %}
+                    <button type="button" class="tab-btn {% if LANGUAGE_CODE == code %}tab-btn--active{% endif %}"
+                            data-tab="{{ code }}" role="tab">{{ name }}</button>
+                {% endfor %}
+            </div>
+
+            {% for code, name in LANGUAGES_FULL %}
+                <div class="tab-panel {% if LANGUAGE_CODE == code %}tab-panel--active{% endif %}" data-tab-panel="{{ code }}">
+                    <div class="field">
+                        <label class="field-label" for="id_title_{{ code }}">{% trans 'Title' %}</label>
+                        {% with fname="title_"|add:code %}{{ form|get_field:fname }}{% endwith %}
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="id_description_{{ code }}">{% trans 'Short description' %}</label>
+                        {% with fname="description_"|add:code %}{{ form|get_field:fname }}{% endwith %}
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="id_ingredients_{{ code }}">{% trans 'Ingredients' %}</label>
+                        {% with fname="ingredients_"|add:code %}{{ form|get_field:fname }}{% endwith %}
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="id_steps_{{ code }}">{% trans 'Preparation steps' %}</label>
+                        {% with fname="steps_"|add:code %}{{ form|get_field:fname }}{% endwith %}
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="id_hashtags_{{ code }}">{% trans 'SEO hashtags' %}</label>
+                        <p class="field-hint">{% trans 'Hashtags are NOT shown to visitors - they only improve the search ranking (SEO) of the page.' %}</p>
+                        {% with fname="hashtags_"|add:code %}{{ form|get_field:fname }}{% endwith %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {{ form.non_field_errors }}
+        <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--large">{% trans 'Save' %}</button>
+            <a class="btn btn--ghost" href="{% url 'panel_dashboard' %}">{% trans 'Cancel' %}</a>
+        </div>
+    </form>
+</div>
+
+{# ---- Help content for this page (opened by the "?" button) ---- #}
+<div id="help-recipe-form" hidden>
+    <p>{% trans 'How to fill this form:' %}</p>
+    <ul>
+        <li>{% trans 'Photo: JPG or PNG, at least 800×500 px, max 5 MB. Shown on the card and the recipe page.' %}</li>
+        <li>{% trans 'Language tabs: open each tab (فارسی / Deutsch / English / العربية) and enter title, description, ingredients and steps in that language.' %}</li>
+        <li>{% trans 'Video links: paste full YouTube / TikTok / Instagram / Facebook addresses. Only the platforms you fill are shown to visitors.' %}</li>
+        <li>{% trans 'SEO hashtags: comma separated keywords like "cake, chocolate". They are never displayed to visitors - only search engines see them.' %}</li>
+        <li>{% trans 'Published: untick to hide the recipe from the site without deleting it.' %}</li>
+    </ul>
+</div>
+{% endblock %}

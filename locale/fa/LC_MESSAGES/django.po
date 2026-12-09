@@ -1,0 +1,423 @@
+# My Kitchen Baking translation catalog - fa
+msgid ""
+msgstr ""
+"Project-Id-Version: My Kitchen Baking 2.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Home"
+msgstr "خانه"
+
+msgid "Management panel"
+msgstr "پنل مدیریت"
+
+msgid "Log out"
+msgstr "خروج"
+
+msgid "Log in"
+msgstr "ورود"
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Main navigation"
+msgstr "منوی اصلی"
+
+msgid "Toggle dark / light mode"
+msgstr "تغییر حالت شب / روز"
+
+msgid "Close"
+msgstr "بستن"
+
+msgid "All rights reserved."
+msgstr "تمامی حقوق محفوظ است."
+
+msgid "Cakes, pastries and food — with photos and full preparation steps."
+msgstr "کیک، شیرینی و غذا — همراه با عکس و مراحل کامل طرز تهیه."
+
+msgid "Delicious recipes with photos and full preparation steps."
+msgstr "دستورهای خوشمزه همراه با عکس و مراحل کامل طرز تهیه."
+
+msgid "Delicious recipes, beautifully presented"
+msgstr "دستورهای خوشمزه، با ظاهری دلنشین"
+
+msgid "Search recipes…"
+msgstr "جستجوی دستور پخت…"
+
+msgid "Search"
+msgstr "جستجو"
+
+msgid "All"
+msgstr "همه"
+
+msgid "View recipe"
+msgstr "مشاهده دستور"
+
+msgid "Previous"
+msgstr "قبلی"
+
+msgid "Next"
+msgstr "بعدی"
+
+msgid "Pagination"
+msgstr "صفحه‌بندی"
+
+msgid "No recipes found."
+msgstr "هیچ دستوری پیدا نشد."
+
+msgid "Try another search term or category."
+msgstr "عبارت دیگری را جستجو کنید یا دسته‌بندی دیگری را انتخاب کنید."
+
+msgid "Back to home"
+msgstr "بازگشت به خانه"
+
+msgid "Page not found"
+msgstr "صفحه پیدا نشد"
+
+msgid "The page you are looking for does not exist."
+msgstr "صفحه‌ای که دنبال آن هستید وجود ندارد."
+
+msgid "Server error"
+msgstr "خطای سرور"
+
+msgid "Something went wrong on our side. Please try again later."
+msgstr "مشکلی از سمت ما پیش آمده است. لطفاً بعداً دوباره تلاش کنید."
+
+msgid "Info"
+msgstr "اطلاعات"
+
+msgid "Ingredients"
+msgstr "مواد لازم"
+
+msgid "Preparation steps"
+msgstr "مراحل تهیه"
+
+msgid "Published on"
+msgstr "تاریخ انتشار:"
+
+msgid "Related recipes"
+msgstr "دستورهای مرتبط"
+
+msgid "Actions"
+msgstr "عملیات"
+
+msgid "Add category"
+msgstr "افزودن دسته‌بندی"
+
+msgid "Categories"
+msgstr "دسته‌بندی‌ها"
+
+msgid "Category"
+msgstr "دسته‌بندی"
+
+msgid "Created at"
+msgstr "تاریخ ایجاد"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Edit"
+msgstr "ویرایش"
+
+msgid "Hidden"
+msgstr "پنهان"
+
+msgid "New recipe"
+msgstr "دستور جدید"
+
+msgid "No categories yet."
+msgstr "هنوز دسته‌بندی‌ای ثبت نشده است."
+
+msgid "No recipes yet. Create your first recipe."
+msgstr "هنوز دستوری ثبت نشده است. اولین دستور خود را بسازید."
+
+msgid "Published"
+msgstr "منتشر شده"
+
+msgid "Recipes"
+msgstr "دستورها"
+
+msgid "Title"
+msgstr "عنوان"
+
+msgid "Total recipes"
+msgstr "مجموع دستورها"
+
+msgid "Cancel"
+msgstr "انصراف"
+
+msgid "Delete recipe"
+msgstr "حذف دستور"
+
+msgid "Yes, delete"
+msgstr "بله، حذف کن"
+
+msgid "Back to panel"
+msgstr "بازگشت به پنل"
+
+msgid "Edit recipe"
+msgstr "ویرایش دستور"
+
+msgid "Fill in at least one language. Other languages fall back to it automatically."
+msgstr "حداقل یکی از زبان‌ها را پر کنید. زبان‌های دیگر به‌طور خودکار از آن استفاده می‌کنند."
+
+msgid "Save"
+msgstr "ذخیره"
+
+msgid "Tips"
+msgstr "نکته‌ها"
+
+msgid "Panel login"
+msgstr "ورود به پنل"
+
+msgid "Log in to manage recipes, photos, videos and site settings."
+msgstr "برای مدیریت دستورها، عکس‌ها، ویدئوها و تنظیمات سایت وارد شوید."
+
+msgid "Invalid username or password. Please try again."
+msgstr "نام کاربری یا گذرواژه نادرست است. لطفاً دوباره تلاش کنید."
+
+msgid "Username"
+msgstr "نام کاربری"
+
+msgid "Password"
+msgstr "گذرواژه"
+
+msgid "%(counter)s recipes found"
+msgstr "%(counter)s دستور پیدا شد"
+
+msgid "in “%(name)s”"
+msgstr "در «%(name)s»"
+
+msgid "Page %(num)s of %(total)s"
+msgstr "صفحه %(num)s از %(total)s"
+
+msgid "Are you sure you want to delete “%(title)s”? This cannot be undone."
+msgstr "آیا از حذف «%(title)s» مطمئن هستید؟ این عمل قابل بازگشت نیست."
+
+msgid "Delete the category “%(name)s”?"
+msgstr "دسته‌بندی «%(name)s» حذف شود؟"
+
+msgid "Please fix the errors in the form."
+msgstr "لطفاً خطاهای فرم را برطرف کنید."
+
+msgid "Please enter the title in at least one language."
+msgstr "لطفاً عنوان را حداقل در یکی از زبان‌ها وارد کنید."
+
+msgid "The category \"%s\" was deleted."
+msgstr "دسته‌بندی «%s» حذف شد."
+
+msgid "The category was added."
+msgstr "دسته‌بندی افزوده شد."
+
+msgid "The recipe \"%s\" was created successfully."
+msgstr "دستور «%s» با موفقیت ساخته شد."
+
+msgid "The recipe \"%s\" was deleted."
+msgstr "دستور «%s» حذف شد."
+
+msgid "The recipe \"%s\" was updated successfully."
+msgstr "دستور «%s» با موفقیت به‌روزرسانی شد."
+
+msgid "Published (visible on the site)"
+msgstr "منتشر شده (در سایت دیده می‌شود)"
+
+msgid "Category name"
+msgstr "نام دسته‌بندی"
+
+msgid "Comma separated, e.g.: cake, chocolate, dessert"
+msgstr "با ویرگول جدا کنید؛ مثلاً: کیک، شکلاتی، دسر"
+
+msgid "Display order"
+msgstr "ترتیب نمایش"
+
+msgid "One item per line."
+msgstr "هر مورد در یک خط."
+
+msgid "One step per line."
+msgstr "هر مرحله در یک خط."
+
+msgid "Photo"
+msgstr "عکس"
+
+msgid "SEO hashtags"
+msgstr "هشتگ‌های سئو"
+
+msgid "Shown on the card and used as SEO description."
+msgstr "روی کارت نمایش داده می‌شود و به‌عنوان توضیحات سئو استفاده می‌شود."
+
+msgid "Slug"
+msgstr "نامک"
+
+msgid "Short description"
+msgstr "توضیح کوتاه"
+
+msgid "Updated at"
+msgstr "تاریخ به‌روزرسانی"
+
+msgid "Recipe"
+msgstr "دستور پخت"
+
+msgid "Login"
+msgstr "ورود"
+
+msgid "Got it"
+msgstr "متوجه شدم"
+
+msgid "Watch the video"
+msgstr "تماشای ویدئو"
+
+msgid "Our introduction video"
+msgstr "ویدئوی معرفی ما"
+
+msgid "Watch this short video to see what you will find on this site: step-by-step recipes with photos and video guides."
+msgstr "این ویدئوی کوتاه را ببینید تا بفهمید در این سایت چه چیزی پیدا می‌کنید: دستورهای گام‌به‌گام همراه با عکس و ویدئو."
+
+msgid "Browse recipes"
+msgstr "مشاهده دستورها"
+
+msgid "Help for this page"
+msgstr "راهنمای این صفحه"
+
+msgid "Site settings"
+msgstr "تنظیمات سایت"
+
+msgid "Logo uploaded"
+msgstr "لوگو آپلود شده است"
+
+msgid "No logo yet"
+msgstr "هنوز لوگویی وجود ندارد"
+
+msgid "Promo video uploaded"
+msgstr "ویدئوی تبلیغاتی آپلود شده است"
+
+msgid "No promo video yet"
+msgstr "هنوز ویدئوی تبلیغاتی وجود ندارد"
+
+msgid "Logo & promo video settings"
+msgstr "تنظیمات لوگو و ویدئوی تبلیغاتی"
+
+msgid "Site logo"
+msgstr "لوگوی سایت"
+
+msgid "Promo video"
+msgstr "ویدئوی تبلیغاتی"
+
+msgid "Last updated"
+msgstr "آخرین به‌روزرسانی"
+
+msgid "Recommended: square image, JPG or PNG, at least 256×256 px (max 2 MB)."
+msgstr "پیشنهاد: تصویر مربعی، JPG یا PNG، حداقل ۲۵۶×۲۵۶ پیکسل (حداکثر ۲ مگابایت)."
+
+msgid "MP4 or WebM, max ~50 MB. Shown on the home page."
+msgstr "MP4 یا WebM، حداکثر حدود ۵۰ مگابایت. در صفحه اصلی نمایش داده می‌شود."
+
+msgid "YouTube"
+msgstr "یوتیوب"
+
+msgid "TikTok"
+msgstr "تیک‌تاک"
+
+msgid "Instagram"
+msgstr "اینستاگرام"
+
+msgid "Facebook"
+msgstr "فیسبوک"
+
+msgid "YouTube video link"
+msgstr "لینک ویدئوی یوتیوب"
+
+msgid "TikTok video link"
+msgstr "لینک ویدئوی تیک‌تاک"
+
+msgid "Instagram video link"
+msgstr "لینک ویدئوی اینستاگرام"
+
+msgid "Facebook video link"
+msgstr "لینک ویدئوی فیس‌بوک"
+
+msgid "e.g. https://www.youtube.com/watch?v=…"
+msgstr "مثلاً https://www.youtube.com/watch?v=…"
+
+msgid "e.g. https://www.tiktok.com/@user/video/…"
+msgstr "مثلاً https://www.tiktok.com/@user/video/…"
+
+msgid "e.g. https://www.instagram.com/reel/…"
+msgstr "مثلاً https://www.instagram.com/reel/…"
+
+msgid "e.g. https://www.facebook.com/watch/…"
+msgstr "مثلاً https://www.facebook.com/watch/…"
+
+msgid "Video links (optional)"
+msgstr "لینک ویدئوها (اختیاری)"
+
+msgid "Paste the full link of each video you have. Visitors only see the platforms you fill in - the others stay hidden."
+msgstr "لینک کامل هر ویدئو را که دارید وارد کنید. مخاطب فقط پلتفرم‌هایی را می‌بیند که پر کرده‌اید؛ بقیه نمایش داده نمی‌شوند."
+
+msgid "Hashtags are NOT shown to visitors - they only improve the search ranking (SEO) of the page."
+msgstr "هشتگ‌ها به مخاطب نمایش داده نمی‌شوند - فقط برای بهبود رتبه جستجو (سئو) استفاده می‌شوند."
+
+msgid "The site settings were saved."
+msgstr "تنظیمات سایت ذخیره شد."
+
+msgid "From this page you manage the whole site:"
+msgstr "از این صفحه کل سایت را مدیریت می‌کنید:"
+
+msgid "New recipe: add a recipe with photo, ingredients, steps and optional video links. It appears on the home page immediately after saving."
+msgstr "دستور جدید: دستوری با عکس، مواد لازم، مراحل و لینک ویدئو (اختیاری) بسازید. بلافاصله پس از ذخیره در صفحه اصلی ظاهر می‌شود."
+
+msgid "Edit / Delete: change or remove any recipe from the table."
+msgstr "ویرایش / حذف: هر دستور را از جدول تغییر دهید یا حذف کنید."
+
+msgid "Categories: create groups (cake, pastry, food…) in all 4 languages so visitors can filter."
+msgstr "دسته‌بندی‌ها: گروه‌ها (کیک، شیرینی، غذا…) را در هر ۴ زبان بسازید تا مخاطب بتواند فیلتر کند."
+
+msgid "Site settings: upload the site logo and the promo video from the \"Logo & promo video settings\" card."
+msgstr "تنظیمات سایت: لوگوی سایت و ویدئوی تبلیغاتی را از کارت «تنظیمات لوگو و ویدئوی تبلیغاتی» آپلود کنید."
+
+msgid "Fill every language tab of a recipe, so each visitor sees the content in their own language."
+msgstr "همه زبانه‌های زبانِ هر دستور را پر کنید تا هر مخاطب محتوا را به زبان خودش ببیند."
+
+msgid "How to fill this form:"
+msgstr "نحوه تکمیل این فرم:"
+
+msgid "Photo: JPG or PNG, at least 800×500 px, max 5 MB. Shown on the card and the recipe page."
+msgstr "عکس: JPG یا PNG، حداقل ۸۰۰×۵۰۰ پیکسل، حداکثر ۵ مگابایت. روی کارت و صفحه دستور نمایش داده می‌شود."
+
+msgid "Language tabs: open each tab (فارسی / Deutsch / English / العربية) and enter title, description, ingredients and steps in that language."
+msgstr "زبانه‌های زبان: هر زبانه (فارسی / Deutsch / English / العربية) را باز کنید و عنوان، توضیح، مواد لازم و مراحل را به آن زبان بنویسید."
+
+msgid "Video links: paste full YouTube / TikTok / Instagram / Facebook addresses. Only the platforms you fill are shown to visitors."
+msgstr "لینک ویدئوها: نشانی کامل یوتیوب / تیک‌تاک / اینستاگرام / فیس‌بوک را وارد کنید. فقط پلتفرم‌هایی که پر کنید به مخاطب نمایش داده می‌شوند."
+
+msgid "SEO hashtags: comma separated keywords like \"cake, chocolate\". They are never displayed to visitors - only search engines see them."
+msgstr "هشتگ‌های سئو: کلیدواژه‌های جدا شده با ویرگول مثل «کیک، شکلاتی». هرگز به مخاطب نمایش داده نمی‌شوند - فقط موتورهای جستجو آن‌ها را می‌بینند."
+
+msgid "Published: untick to hide the recipe from the site without deleting it."
+msgstr "منتشر شده: برای پنهان‌کردن دستور از سایت بدون حذف، تیک آن را بردارید."
+
+msgid "On this page you change the site logo and the promo video:"
+msgstr "در این صفحه لوگوی سایت و ویدئوی تبلیغاتی را تغییر می‌دهید:"
+
+msgid "Site logo: square image, JPG or PNG, at least 256×256 pixels, max 2 MB. It appears in the header, the footer icon and the browser tab (favicon). The current logo can be replaced any time by uploading a new one."
+msgstr "لوگوی سایت: تصویر مربعی، JPG یا PNG، حداقل ۲۵۶×۲۵۶ پیکسل، حداکثر ۲ مگابایت. در سربرگ، آیکن پابرگ و زبانه مرورگر (فاوآیکن) ظاهر می‌شود. لوگوی فعلی هر زمان با آپلود عکس جدید قابل جایگزینی است."
+
+msgid "Promo video: MP4 or WebM file, max about 50 MB. It is shown on the home page in a large golden-ratio layout so visitors see it first."
+msgstr "ویدئوی تبلیغاتی: فایل MP4 یا WebM، حداکثر حدود ۵۰ مگابایت. در صفحه اصلی با چیدمان بزرگ و نسبت طلایی نمایش داده می‌شود تا اول از همه به چشم مخاطب بیاید."
+
+msgid "To remove a file, tick \"Clear\" under the upload field and press Save."
+msgstr "برای حذف یک فایل، گزینه «Clear» را زیر فیلد آپلود تیک بزنید و ذخیره را بزنید."
+
+msgid "This page permanently deletes the recipe."
+msgstr "این صفحه دستور را برای همیشه حذف می‌کند."
+
+msgid "\"Yes, delete\" removes the recipe, its photo and its video links for ever."
+msgstr "«بله، حذف کن» دستور، عکس و لینک ویدئوهای آن را برای همیشه حذف می‌کند."
+
+msgid "If you only want to hide the recipe temporarily, go back and untick \"Published\" in the edit form instead."
+msgstr "اگر فقط می‌خواهید دستور موقتاً پنهان شود، برگردید و در فرم ویرایش تیک «منتشر شده» را بردارید."
+
+msgid "%(counter)s recipe found"
+msgid_plural "%(counter)s recipes found"
+msgstr[0] "%(counter)s دستور پیدا شد"
+msgstr[1] "%(counter)s دستور پیدا شد"

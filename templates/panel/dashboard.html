@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% load i18n recipe_extras %}
+
+{% block title %}{% trans 'Management panel' %} | {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container page-body">
+    <div class="panel-head">
+        <h1>{% trans 'Management panel' %}</h1>
+        <div class="panel-head-actions">
+            <button type="button" class="help-btn" data-help-target="help-dashboard"
+                    aria-haspopup="dialog"
+                    title="{% trans 'Help for this page' %}">?</button>
+            <a class="btn btn--primary" href="{% url 'recipe_create' %}">
+                <span aria-hidden="true">+</span> {% trans 'New recipe' %}
+            </a>
+        </div>
+    </div>
+
+    {# Stat cards (3 columns) #}
+    <div class="stats">
+        <div class="stat-card">
+            <span class="stat-num">{{ total_recipes }}</span>
+            <span class="stat-label">{% trans 'Total recipes' %}</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">{{ published_recipes }}</span>
+            <span class="stat-label">{% trans 'Published' %}</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">{{ total_categories }}</span>
+            <span class="stat-label">{% trans 'Categories' %}</span>
+        </div>
+    </div>
+
+    {# Golden-ratio layout: recipe table (1.618fr) + side cards (1fr) #}
+    <div class="golden-grid golden-grid--panel">
+        <section class="panel-table-wrap">
+            <h2>{% trans 'Recipes' %}</h2>
+            {% if recipes %}
+                <table class="panel-table">
+                    <thead>
+                        <tr>
+                            <th>{% trans 'Title' %}</th>
+                            <th>{% trans 'Category' %}</th>
+                            <th>{% trans 'Published' %}</th>
+                            <th>{% trans 'Created at' %}</th>
+                            <th class="th-actions">{% trans 'Actions' %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for recipe in recipes %}
+                            <tr>
+                                <td class="td-title">
+                                    <img class="thumb" src="{{ recipe.image.url }}" alt="">
+                                    <a href="{% url 'recipe_detail' recipe.pk %}">{{ recipe.title }}</a>
+                                </td>
+                                <td>{{ recipe.category|default:'—' }}</td>
+                                <td>
+                                    {% if recipe.is_published %}
+                                        <span class="badge badge--ok">{% trans 'Published' %}</span>
+                                    {% else %}
+                                        <span class="badge">{% trans 'Hidden' %}</span>
+                                    {% endif %}
+                                </td>
+                                <td><span class="card-date" data-iso="{{ recipe.created_at|date:'c' }}"></span></td>
+                                <td class="td-actions">
+                                    <a class="btn btn--small btn--ghost" href="{% url 'recipe_update' recipe.pk %}">{% trans 'Edit' %}</a>
+                                    <a class="btn btn--small btn--danger" href="{% url 'recipe_delete' recipe.pk %}">{% trans 'Delete' %}</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="muted">{% trans 'No recipes yet. Create your first recipe.' %}</p>
+            {% endif %}
+        </section>
+
+        <aside class="panel-side">
+            <section class="side-card">
+                <h2>{% trans 'Site settings' %}</h2>
+                <div class="settings-mini">
+                    {% if settings_obj.logo %}
+                        <img class="settings-logo" src="{{ settings_obj.logo.url }}" alt="{% trans 'Site logo' %}">
+                    {% endif %}
+                    <ul class="settings-status">
+                        <li>
+                            {% if settings_obj.logo %}
+                                <span class="badge badge--ok">{% trans 'Logo uploaded' %}</span>
+                            {% else %}
+                                <span class="badge">{% trans 'No logo yet' %}</span>
+                            {% endif %}
+                        </li>
+                        <li>
+                            {% if settings_obj.promo_video %}
+                                <span class="badge badge--ok">{% trans 'Promo video uploaded' %}</span>
+                            {% else %}
+                                <span class="badge">{% trans 'No promo video yet' %}</span>
+                            {% endif %}
+                        </li>
+                    </ul>
+                </div>
+                <a class="btn btn--ghost btn--block" href="{% url 'panel_settings' %}">{% trans 'Logo & promo video settings' %}</a>
+            </section>
+
+            <section class="side-card">
+                <h2>{% trans 'Categories' %}</h2>
+                <form method="post" action="{% url 'category_add' %}" class="cat-form">
+                    {% csrf_token %}
+                    <label class="field">
+                        <span class="field-label">{% trans 'Category name' %} (فارسی / Deutsch / English / العربية)</span>
+                        {% with f=category_form|get_field:"name_fa" %}{{ f }}{% endwith %}
+                        {% with f=category_form|get_field:"name_de" %}{{ f }}{% endwith %}
+                        {% with f=category_form|get_field:"name_en" %}{{ f }}{% endwith %}
+                        {% with f=category_form|get_field:"name_ar" %}{{ f }}{% endwith %}
+                        {% for e in category_form.non_field_errors %}<span class="errorlist">{{ e }}</span>{% endfor %}
+                    </label>
+                    <button type="submit" class="btn btn--primary btn--block">{% trans 'Add category' %}</button>
+                </form>
+                <ul class="cat-list">
+                    {% for cat in categories %}
+                        <li>
+                            <span>{{ cat.name }}</span>
+                            <form method="post" action="{% url 'category_delete' cat.pk %}" class="inline-form"
+                                  data-confirm="{% blocktrans with name=cat.name %}Delete the category “{{ name }}”?{% endblocktrans %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn--small btn--danger">{% trans 'Delete' %}</button>
+                            </form>
+                        </li>
+                    {% empty %}
+                        <li class="muted">{% trans 'No categories yet.' %}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </aside>
+    </div>
+</div>
+
+{# ---- Help content for this page (opened by the "?" button) ---- #}
+<div id="help-dashboard" hidden>
+    <p>{% trans 'From this page you manage the whole site:' %}</p>
+    <ul>
+        <li>{% trans 'New recipe: add a recipe with photo, ingredients, steps and optional video links. It appears on the home page immediately after saving.' %}</li>
+        <li>{% trans 'Edit / Delete: change or remove any recipe from the table.' %}</li>
+        <li>{% trans 'Categories: create groups (cake, pastry, food…) in all 4 languages so visitors can filter.' %}</li>
+        <li>{% trans 'Site settings: upload the site logo and the promo video from the "Logo & promo video settings" card.' %}</li>
+        <li>{% trans 'Fill every language tab of a recipe, so each visitor sees the content in their own language.' %}</li>
+    </ul>
+</div>
+{% endblock %}

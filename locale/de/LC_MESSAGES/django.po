@@ -1,0 +1,423 @@
+# My Kitchen Baking translation catalog - de
+msgid ""
+msgstr ""
+"Project-Id-Version: My Kitchen Baking 2.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Home"
+msgstr "Startseite"
+
+msgid "Management panel"
+msgstr "Verwaltungsbereich"
+
+msgid "Log out"
+msgstr "Abmelden"
+
+msgid "Log in"
+msgstr "Anmelden"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Main navigation"
+msgstr "Hauptnavigation"
+
+msgid "Toggle dark / light mode"
+msgstr "Dunkel-/Hellmodus umschalten"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "All rights reserved."
+msgstr "Alle Rechte vorbehalten."
+
+msgid "Cakes, pastries and food — with photos and full preparation steps."
+msgstr "Kuchen, Gebäck und Gerichte — mit Fotos und vollständigen Zubereitungsschritten."
+
+msgid "Delicious recipes with photos and full preparation steps."
+msgstr "Leckere Rezepte mit Fotos und vollständigen Zubereitungsschritten."
+
+msgid "Delicious recipes, beautifully presented"
+msgstr "Leckere Rezepte, schön präsentiert"
+
+msgid "Search recipes…"
+msgstr "Rezepte suchen…"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "View recipe"
+msgstr "Rezept ansehen"
+
+msgid "Previous"
+msgstr "Zurück"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "Pagination"
+msgstr "Seitennavigation"
+
+msgid "No recipes found."
+msgstr "Keine Rezepte gefunden."
+
+msgid "Try another search term or category."
+msgstr "Versuchen Sie einen anderen Suchbegriff oder eine andere Kategorie."
+
+msgid "Back to home"
+msgstr "Zur Startseite"
+
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+msgid "The page you are looking for does not exist."
+msgstr "Die gesuchte Seite existiert nicht."
+
+msgid "Server error"
+msgstr "Serverfehler"
+
+msgid "Something went wrong on our side. Please try again later."
+msgstr "Etwas ist auf unserer Seite schiefgelaufen. Bitte versuchen Sie es später erneut."
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Ingredients"
+msgstr "Zutaten"
+
+msgid "Preparation steps"
+msgstr "Zubereitungsschritte"
+
+msgid "Published on"
+msgstr "Veröffentlicht am"
+
+msgid "Related recipes"
+msgstr "Ähnliche Rezepte"
+
+msgid "Actions"
+msgstr "Aktionen"
+
+msgid "Add category"
+msgstr "Kategorie hinzufügen"
+
+msgid "Categories"
+msgstr "Kategorien"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Created at"
+msgstr "Erstellt am"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Hidden"
+msgstr "Versteckt"
+
+msgid "New recipe"
+msgstr "Neues Rezept"
+
+msgid "No categories yet."
+msgstr "Noch keine Kategorien vorhanden."
+
+msgid "No recipes yet. Create your first recipe."
+msgstr "Noch keine Rezepte. Erstellen Sie Ihr erstes Rezept."
+
+msgid "Published"
+msgstr "Veröffentlicht"
+
+msgid "Recipes"
+msgstr "Rezepte"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Total recipes"
+msgstr "Rezepte gesamt"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Delete recipe"
+msgstr "Rezept löschen"
+
+msgid "Yes, delete"
+msgstr "Ja, löschen"
+
+msgid "Back to panel"
+msgstr "Zurück zum Verwaltungsbereich"
+
+msgid "Edit recipe"
+msgstr "Rezept bearbeiten"
+
+msgid "Fill in at least one language. Other languages fall back to it automatically."
+msgstr "Füllen Sie mindestens eine Sprache aus. Andere Sprachen greifen automatisch darauf zurück."
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Tips"
+msgstr "Tipps"
+
+msgid "Panel login"
+msgstr "Anmeldung zum Verwaltungsbereich"
+
+msgid "Log in to manage recipes, photos, videos and site settings."
+msgstr "Melden Sie sich an, um Rezepte, Fotos, Videos und Einstellungen zu verwalten."
+
+msgid "Invalid username or password. Please try again."
+msgstr "Benutzername oder Passwort ist falsch. Bitte versuchen Sie es erneut."
+
+msgid "Username"
+msgstr "Benutzername"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "%(counter)s recipes found"
+msgstr "%(counter)s Rezepte gefunden"
+
+msgid "in “%(name)s”"
+msgstr "in „%(name)s“"
+
+msgid "Page %(num)s of %(total)s"
+msgstr "Seite %(num)s von %(total)s"
+
+msgid "Are you sure you want to delete “%(title)s”? This cannot be undone."
+msgstr "Möchten Sie „%(title)s“ wirklich löschen? Dies kann nicht rückgängig gemacht werden."
+
+msgid "Delete the category “%(name)s”?"
+msgstr "Kategorie „%(name)s“ löschen?"
+
+msgid "Please fix the errors in the form."
+msgstr "Bitte korrigieren Sie die Fehler im Formular."
+
+msgid "Please enter the title in at least one language."
+msgstr "Bitte geben Sie den Titel in mindestens einer Sprache ein."
+
+msgid "The category \"%s\" was deleted."
+msgstr "Die Kategorie „%s“ wurde gelöscht."
+
+msgid "The category was added."
+msgstr "Die Kategorie wurde hinzugefügt."
+
+msgid "The recipe \"%s\" was created successfully."
+msgstr "Das Rezept „%s“ wurde erfolgreich erstellt."
+
+msgid "The recipe \"%s\" was deleted."
+msgstr "Das Rezept „%s“ wurde gelöscht."
+
+msgid "The recipe \"%s\" was updated successfully."
+msgstr "Das Rezept „%s“ wurde erfolgreich aktualisiert."
+
+msgid "Published (visible on the site)"
+msgstr "Veröffentlicht (auf der Website sichtbar)"
+
+msgid "Category name"
+msgstr "Kategoriename"
+
+msgid "Comma separated, e.g.: cake, chocolate, dessert"
+msgstr "Durch Kommas getrennt, z. B.: Kuchen, Schokolade, Dessert"
+
+msgid "Display order"
+msgstr "Anzeigereihenfolge"
+
+msgid "One item per line."
+msgstr "Ein Element pro Zeile."
+
+msgid "One step per line."
+msgstr "Ein Schritt pro Zeile."
+
+msgid "Photo"
+msgstr "Foto"
+
+msgid "SEO hashtags"
+msgstr "SEO-Hashtags"
+
+msgid "Shown on the card and used as SEO description."
+msgstr "Wird auf der Karte angezeigt und als SEO-Beschreibung verwendet."
+
+msgid "Slug"
+msgstr "Slug"
+
+msgid "Short description"
+msgstr "Kurzbeschreibung"
+
+msgid "Updated at"
+msgstr "Aktualisiert am"
+
+msgid "Recipe"
+msgstr "Rezept"
+
+msgid "Login"
+msgstr "Anmelden"
+
+msgid "Got it"
+msgstr "Verstanden"
+
+msgid "Watch the video"
+msgstr "Video ansehen"
+
+msgid "Our introduction video"
+msgstr "Unser Vorstellungsvideo"
+
+msgid "Watch this short video to see what you will find on this site: step-by-step recipes with photos and video guides."
+msgstr "Sehen Sie sich dieses kurze Video an, um zu sehen, was Sie auf dieser Seite finden: Rezepte Schritt für Schritt mit Fotos und Videoguides."
+
+msgid "Browse recipes"
+msgstr "Rezepte ansehen"
+
+msgid "Help for this page"
+msgstr "Hilfe zu dieser Seite"
+
+msgid "Site settings"
+msgstr "Einstellungen"
+
+msgid "Logo uploaded"
+msgstr "Logo hochgeladen"
+
+msgid "No logo yet"
+msgstr "Noch kein Logo vorhanden"
+
+msgid "Promo video uploaded"
+msgstr "Werbungsvideo hochgeladen"
+
+msgid "No promo video yet"
+msgstr "Noch kein Werbungsvideo vorhanden"
+
+msgid "Logo & promo video settings"
+msgstr "Logo- & Werbungsvideo-Einstellungen"
+
+msgid "Site logo"
+msgstr "Website-Logo"
+
+msgid "Promo video"
+msgstr "Werbungsvideo"
+
+msgid "Last updated"
+msgstr "Zuletzt aktualisiert"
+
+msgid "Recommended: square image, JPG or PNG, at least 256×256 px (max 2 MB)."
+msgstr "Empfohlen: quadratisches Bild, JPG oder PNG, mindestens 256×256 Pixel (max. 2 MB)."
+
+msgid "MP4 or WebM, max ~50 MB. Shown on the home page."
+msgstr "MP4 oder WebM, max. ca. 50 MB. Wird auf der Startseite angezeigt."
+
+msgid "YouTube"
+msgstr "YouTube"
+
+msgid "TikTok"
+msgstr "TikTok"
+
+msgid "Instagram"
+msgstr "Instagram"
+
+msgid "Facebook"
+msgstr "Facebook"
+
+msgid "YouTube video link"
+msgstr "YouTube-Videolink"
+
+msgid "TikTok video link"
+msgstr "TikTok-Videolink"
+
+msgid "Instagram video link"
+msgstr "Instagram-Videolink"
+
+msgid "Facebook video link"
+msgstr "Facebook-Videolink"
+
+msgid "e.g. https://www.youtube.com/watch?v=…"
+msgstr "z. B. https://www.youtube.com/watch?v=…"
+
+msgid "e.g. https://www.tiktok.com/@user/video/…"
+msgstr "z. B. https://www.tiktok.com/@user/video/…"
+
+msgid "e.g. https://www.instagram.com/reel/…"
+msgstr "z. B. https://www.instagram.com/reel/…"
+
+msgid "e.g. https://www.facebook.com/watch/…"
+msgstr "z. B. https://www.facebook.com/watch/…"
+
+msgid "Video links (optional)"
+msgstr "Videolinks (optional)"
+
+msgid "Paste the full link of each video you have. Visitors only see the platforms you fill in - the others stay hidden."
+msgstr "Fügen Sie den vollständigen Link jedes Videos ein. Besucher sehen nur die Plattformen, die Sie ausfüllen - die anderen bleiben verborgen."
+
+msgid "Hashtags are NOT shown to visitors - they only improve the search ranking (SEO) of the page."
+msgstr "Hashtags werden Besuchern NICHT angezeigt - sie verbessern nur das Suchranking (SEO) der Seite."
+
+msgid "The site settings were saved."
+msgstr "Die Einstellungen wurden gespeichert."
+
+msgid "From this page you manage the whole site:"
+msgstr "Auf dieser Seite verwalten Sie die gesamte Website:"
+
+msgid "New recipe: add a recipe with photo, ingredients, steps and optional video links. It appears on the home page immediately after saving."
+msgstr "Neues Rezept: Rezept mit Foto, Zutaten, Schritten und optionalen Videolinks anlegen. Es erscheint sofort nach dem Speichern auf der Startseite."
+
+msgid "Edit / Delete: change or remove any recipe from the table."
+msgstr "Bearbeiten / Löschen: Rezepte in der Tabelle ändern oder entfernen."
+
+msgid "Categories: create groups (cake, pastry, food…) in all 4 languages so visitors can filter."
+msgstr "Kategorien: Gruppen (Kuchen, Gebäck, Speisen…) in allen 4 Sprachen anlegen, damit Besucher filtern können."
+
+msgid "Site settings: upload the site logo and the promo video from the \"Logo & promo video settings\" card."
+msgstr "Einstellungen: Logo und Werbungsvideo über die Karte \"Logo- & Werbungsvideo-Einstellungen\" hochladen."
+
+msgid "Fill every language tab of a recipe, so each visitor sees the content in their own language."
+msgstr "Füllen Sie jeden Sprach-Tab eines Rezepts aus, damit jeder Besucher den Inhalt in seiner Sprache sieht."
+
+msgid "How to fill this form:"
+msgstr "So füllen Sie dieses Formular aus:"
+
+msgid "Photo: JPG or PNG, at least 800×500 px, max 5 MB. Shown on the card and the recipe page."
+msgstr "Foto: JPG oder PNG, mindestens 800×500 Pixel, max. 5 MB. Wird auf der Karte und der Rezeptseite angezeigt."
+
+msgid "Language tabs: open each tab (فارسی / Deutsch / English / العربية) and enter title, description, ingredients and steps in that language."
+msgstr "Sprach-Tabs: öffnen Sie jeden Tab (فارسی / Deutsch / English / العربية) und geben Sie Titel, Beschreibung, Zutaten und Schritte in dieser Sprache ein."
+
+msgid "Video links: paste full YouTube / TikTok / Instagram / Facebook addresses. Only the platforms you fill are shown to visitors."
+msgstr "Videolinks: vollständige YouTube-/TikTok-/Instagram-/Facebook-Adressen einfügen. Nur die ausgefüllten Plattformen werden Besuchern angezeigt."
+
+msgid "SEO hashtags: comma separated keywords like \"cake, chocolate\". They are never displayed to visitors - only search engines see them."
+msgstr "SEO-Hashtags: durch Kommas getrennte Schlüsselwörter wie \"Kuchen, Schokolade\". Sie werden nie Besuchern angezeigt - nur Suchmaschinen sehen sie."
+
+msgid "Published: untick to hide the recipe from the site without deleting it."
+msgstr "Veröffentlicht: abwählen, um das Rezept zu verstecken, ohne es zu löschen."
+
+msgid "On this page you change the site logo and the promo video:"
+msgstr "Auf dieser Seite ändern Sie das Website-Logo und das Werbungsvideo:"
+
+msgid "Site logo: square image, JPG or PNG, at least 256×256 pixels, max 2 MB. It appears in the header, the footer icon and the browser tab (favicon). The current logo can be replaced any time by uploading a new one."
+msgstr "Website-Logo: quadratisches Bild, JPG oder PNG, mindestens 256×256 Pixel, max. 2 MB. Es erscheint in der Kopfzeile, im Fußzeilen-Symbol und im Browser-Tab (Favicon). Das aktuelle Logo kann jederzeit durch Hochladen eines neuen ersetzt werden."
+
+msgid "Promo video: MP4 or WebM file, max about 50 MB. It is shown on the home page in a large golden-ratio layout so visitors see it first."
+msgstr "Werbungsvideo: MP4- oder WebM-Datei, max. ca. 50 MB. Es wird in einem großen Golden-Schnitt-Layout auf der Startseite gezeigt, damit Besucher es zuerst sehen."
+
+msgid "To remove a file, tick \"Clear\" under the upload field and press Save."
+msgstr "Um eine Datei zu entfernen, wählen Sie \"Clear\" unter dem Upload-Feld und klicken Sie auf Speichern."
+
+msgid "This page permanently deletes the recipe."
+msgstr "Diese Seite löscht das Rezept endgültig."
+
+msgid "\"Yes, delete\" removes the recipe, its photo and its video links for ever."
+msgstr "\"Ja, löschen\" entfernt das Rezept, sein Foto und seine Videolinks für immer."
+
+msgid "If you only want to hide the recipe temporarily, go back and untick \"Published\" in the edit form instead."
+msgstr "Wenn Sie das Rezept nur vorübergehend verstecken möchten, gehen Sie zurück und wählen Sie im Bearbeitungsformular \"Veröffentlicht\" ab."
+
+msgid "%(counter)s recipe found"
+msgid_plural "%(counter)s recipes found"
+msgstr[0] "%(counter)s Rezept gefunden"
+msgstr[1] "%(counter)s Rezepte gefunden"

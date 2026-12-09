@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Page not found' %} | {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="login-wrap">
+    <div class="login-card confirm-card">
+        <h1>404</h1>
+        <div class="alert alert--warning">{% trans 'The page you are looking for does not exist.' %}</div>
+        <div class="confirm-actions">
+            <a class="btn btn--primary btn--large" href="{% url 'home' %}">{% trans 'Back to home' %}</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

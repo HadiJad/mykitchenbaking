@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans 'Panel login' %} | {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="login-wrap">
+    <form method="post" class="login-card" action="{% url 'panel_login' %}">
+        {% csrf_token %}
+        {% if SITE_LOGO_URL %}
+            <img class="login-logo" src="{{ SITE_LOGO_URL }}" alt="{{ SITE_NAME }}">
+        {% else %}
+            <svg class="login-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 21h16"/><path d="M5 17h14l-1.2-6.2A2 2 0 0 0 15.8 9H8.2a2 2 0 0 0-2 1.8L5 17Z"/><path d="M12 9V6"/><path d="M9.5 4.5c.5-1 1-1.5 2.5-1.5s2 .5 2.5 1.5c.4.8-.2 1.5-2.5 1.5s-2.9-.7-2.5-1.5Z"/>
+            </svg>
+        {% endif %}
+        <h1>{% trans 'Management panel' %}</h1>
+        <p class="muted">{% trans 'Log in to manage recipes, photos, videos and site settings.' %}</p>
+
+        {% if form.errors %}
+            <div class="alert alert--error" role="alert">
+                {% trans 'Invalid username or password. Please try again.' %}
+            </div>
+        {% endif %}
+
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <label class="field">
+            <span class="field-label">{% trans 'Username' %}</span>
+            <input type="text" name="username" class="input" autocomplete="username" required autofocus>
+        </label>
+        <label class="field">
+            <span class="field-label">{% trans 'Password' %}</span>
+            <input type="password" name="password" class="input" autocomplete="current-password" required>
+        </label>
+
+        <button type="submit" class="btn btn--primary btn--block">{% trans 'Log in' %}</button>
+        <a class="login-back" href="{% url 'home' %}">← {% trans 'Back to home' %}</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load i18n recipe_extras %}
+
+{% block title %}{{ recipe.title }} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{{ recipe.description|striptags|truncatechars:150 }}{% endblock %}
+{% block meta_keywords %}{{ recipe.keyword_list|join:', ' }}{% endblock %}
+
+{% block content %}
+<div class="container page-body">
+    <article class="detail">
+        <div class="detail-media">
+            <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}">
+        </div>
+
+        <header class="detail-head">
+            {% if recipe.category %}<a class="chip chip--small" href="?cat={{ recipe.category.slug }}">{{ recipe.category.name }}</a>{% endif %}
+            <h1 class="detail-title">{{ recipe.title }}</h1>
+            {% if recipe.description %}<p class="detail-desc">{{ recipe.description }}</p>{% endif %}
+        </header>
+
+        {# Golden-ratio layout: main content column vs. side column = 1.618 : 1 #}
+        <div class="golden-grid">
+            <div class="golden-main">
+                {% if recipe.ingredients %}
+                    <section class="detail-section">
+                        <h2>{% trans 'Ingredients' %}</h2>
+                        <ul class="ingredient-list">
+                            {% for line in recipe.ingredients|striptags|to_lines %}
+                                <li>{{ line }}</li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+                {% endif %}
+
+                {% if recipe.steps %}
+                    <section class="detail-section">
+                        <h2>{% trans 'Preparation steps' %}</h2>
+                        <ol class="step-list">
+                            {% for line in recipe.steps|striptags|to_lines %}
+                                <li>{{ line }}</li>
+                            {% endfor %}
+                        </ol>
+                    </section>
+                {% endif %}
+            </div>
+
+            <aside class="golden-side">
+                {# ONLY the video links the admin filled - empty ones are never shown #}
+                {% if recipe.video_links %}
+                    <div class="side-card">
+                        <h3>{% trans 'Watch the video' %}</h3>
+                        <div class="video-links">
+                            {% for link in recipe.video_links %}
+                                <a class="video-btn video-btn--{{ link.css }}"
+                                   href="{{ link.url }}" target="_blank" rel="noopener noreferrer nofollow">
+                                    <svg class="video-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+                                    <span>{{ link.name }}</span>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                <div class="side-card">
+                    <h3>{% trans 'Info' %}</h3>
+                    <p class="muted">{% trans 'Published on' %} <span class="card-date" data-iso="{{ recipe.created_at|date:'c' }}"></span></p>
+                </div>
+            </aside>
+        </div>
+
+        {% if related %}
+            <section class="related">
+                <h2>{% trans 'Related recipes' %}</h2>
+                <div class="cards-grid cards-grid--3">
+                    {% for r in related %}
+                        <article class="card card--compact">
+                            <a href="{% url 'recipe_detail' r.pk %}" class="card-media">
+                                <img src="{{ r.image.url }}" alt="{{ r.title }}" loading="lazy">
+                            </a>
+                            <div class="card-body">
+                                <h3 class="card-title"><a href="{% url 'recipe_detail' r.pk %}">{{ r.title }}</a></h3>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </article>
+</div>
+{% endblock %}

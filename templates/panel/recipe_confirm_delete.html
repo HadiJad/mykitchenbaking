@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans 'Delete recipe' %} | {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="login-wrap">
+    <div class="login-card confirm-card">
+        <div class="panel-head panel-head--simple">
+            <h1>{% trans 'Delete recipe' %}</h1>
+            <button type="button" class="help-btn" data-help-target="help-delete"
+                    aria-haspopup="dialog"
+                    title="{% trans 'Help for this page' %}">?</button>
+        </div>
+        <div class="alert alert--warning" role="alert">
+            {% blocktrans with title=recipe.title %}Are you sure you want to delete “{{ title }}”? This cannot be undone.{% endblocktrans %}
+        </div>
+        <div class="confirm-actions">
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn--danger btn--large">{% trans 'Yes, delete' %}</button>
+            </form>
+            <a class="btn btn--ghost btn--large" href="{% url 'panel_dashboard' %}">{% trans 'Cancel' %}</a>
+        </div>
+    </div>
+</div>
+
+{# ---- Help content for this page (opened by the "?" button) ---- #}
+<div id="help-delete" hidden>
+    <p>{% trans 'This page permanently deletes the recipe.' %}</p>
+    <ul>
+        <li>{% trans '"Yes, delete" removes the recipe, its photo and its video links for ever.' %}</li>
+        <li>{% trans 'If you only want to hide the recipe temporarily, go back and untick "Published" in the edit form instead.' %}</li>
+    </ul>
+</div>
+{% endblock %}

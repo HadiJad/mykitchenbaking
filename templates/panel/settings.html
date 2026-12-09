@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans 'Site settings' %} | {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container page-body">
+    <div class="panel-head">
+        <h1>{% trans 'Site settings' %}</h1>
+        <div class="panel-head-actions">
+            <button type="button" class="help-btn" data-help-target="help-settings"
+                    aria-haspopup="dialog"
+                    title="{% trans 'Help for this page' %}">?</button>
+            <a class="btn btn--ghost" href="{% url 'panel_dashboard' %}">{% trans 'Back to panel' %}</a>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="recipe-form">
+        {% csrf_token %}
+
+        {# Golden ratio: logo column 1.618 / promo column 1 #}
+        <div class="golden-grid">
+            <div class="golden-main">
+                <div class="field">
+                    <label class="field-label" for="{{ form.logo.id_for_label }}">{{ form.logo.label }}</label>
+                    {{ form.logo }}
+                    {{ form.logo.errors }}
+                    {% if settings_obj.logo %}
+                        <div class="image-preview">
+                            <img src="{{ settings_obj.logo.url }}" alt="{% trans 'Site logo' %}">
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <aside class="golden-side">
+                <div class="side-card">
+                    <div class="field">
+                        <label class="field-label" for="{{ form.promo_video.id_for_label }}">{{ form.promo_video.label }}</label>
+                        {{ form.promo_video }}
+                        {{ form.promo_video.errors }}
+                        {% if settings_obj.promo_video %}
+                            <div class="image-preview">
+                                <video class="promo-video promo-video--preview" src="{{ settings_obj.promo_video.url }}" controls preload="metadata"></video>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        {{ form.non_field_errors }}
+        <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--large">{% trans 'Save' %}</button>
+            <a class="btn btn--ghost" href="{% url 'panel_dashboard' %}">{% trans 'Cancel' %}</a>
+        </div>
+    </form>
+</div>
+
+{# ---- Help content for this page (opened by the "?" button) ---- #}
+<div id="help-settings" hidden>
+    <p>{% trans 'On this page you change the site logo and the promo video:' %}</p>
+    <ul>
+        <li>{% trans 'Site logo: square image, JPG or PNG, at least 256×256 pixels, max 2 MB. It appears in the header, the footer icon and the browser tab (favicon). The current logo can be replaced any time by uploading a new one.' %}</li>
+        <li>{% trans 'Promo video: MP4 or WebM file, max about 50 MB. It is shown on the home page in a large golden-ratio layout so visitors see it first.' %}</li>
+        <li>{% trans 'To remove a file, tick "Clear" under the upload field and press Save.' %}</li>
+    </ul>
+</div>
+{% endblock %}
